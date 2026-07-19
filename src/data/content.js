@@ -2,12 +2,12 @@
 // Using high-res Unsplash placeholders sized appropriately per placement.
 
 export const NAV_LINKS = [
-  { label: 'Home', href: '/#home' },
-  { label: 'Menu', href: '/#menu' },
-  { label: 'Chef', href: '/#chef' },
-  { label: 'Gallery', href: '/#gallery' },
-  { label: 'About', href: '/#about' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const MOBILE_TABS = [
@@ -19,10 +19,27 @@ export const MOBILE_TABS = [
 ];
 
 export const STATS = [
-  { value: 15, suffix: '+', label: 'Years Experience' },
-  { value: 40, suffix: '+', label: 'Special Dishes' },
-  { value: 5000, suffix: '+', label: 'Happy Customers' },
-  { value: 4.9, suffix: '★', label: 'Google Rating', decimal: true },
+  {
+    value: 15,
+    suffix: "+",
+    label: "Years Experience",
+  },
+  {
+    value: 40,
+    suffix: "+",
+    label: "Special Dishes",
+  },
+  {
+    value: 5000,
+    suffix: "+",
+    label: "Happy Customers",
+  },
+  {
+    value: 4.9,
+    suffix: "★",
+    label: "Google Rating",
+    decimal: true,
+  },
 ];
 
 export const CATEGORIES = ['All', 'Pizza', 'Burger', 'Pasta', 'Dessert', 'Drinks'];

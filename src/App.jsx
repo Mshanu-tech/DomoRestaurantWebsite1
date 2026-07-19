@@ -6,6 +6,10 @@ import WhatsAppButton from './components/layout/WhatsAppButton';
 import Home from './pages/Home';
 import FullMenu from './pages/FullMenu';
 import NotFound from './pages/NotFound';
+import AboutPage from './pages/mobileView/Aboutpage';
+import Gallery from './components/sections/Gallery';
+import Contact from './components/sections/Contact';
+import Reviews from './pages/mobileView/Reviews';
 
 export default function App() {
   return (
@@ -15,10 +19,16 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<FullMenu />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/reviews" element={<Reviews />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      <div className="hidden lg:block">
+        <Footer />
+      </div>
       <WhatsAppButton />
       <MobileBottomNav />
     </div>

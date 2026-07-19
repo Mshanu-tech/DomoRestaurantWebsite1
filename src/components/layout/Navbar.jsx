@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Menu as MenuIcon, X, ChefHat } from 'lucide-react';
 import { NAV_LINKS, CONTACT } from '../../data/content';
@@ -15,7 +16,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lock body scroll when the mobile drawer is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
@@ -26,33 +26,46 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-premium ${
-        scrolled ? 'bg-bg/85 backdrop-blur-xl border-b border-line py-3' : 'bg-transparent py-5'
+        scrolled ? 'bg-bg/85 backdrop-blur-xl border-b border-line py-3' : 'bg-transparent py-4 lg:py-5'
       }`}
     >
-      <div className="mx-auto flex max-w-8xl items-center justify-between px-6 lg:px-10">
-        <a href="/#home" className="flex items-center gap-2 group">
-          <ChefHat size={26} className="text-gold" strokeWidth={1.5} />
+      <div className="mx-auto flex max-w-8xl items-center justify-between px-4 sm:px-6 lg:px-10">
+        {/* Mobile: hamburger on the left */}
+        <button
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((o) => !o)}
+          className="lg:hidden text-white p-2 -ml-2"
+        >
+          {mobileOpen ? <X size={22} /> : <MenuIcon size={22} />}
+        </button>
+
+        <Link to="/" className="flex items-center gap-2 group lg:mr-0 mx-auto lg:mx-0">
+          <ChefHat size={22} className="text-gold lg:!w-[26px] lg:!h-[26px]" strokeWidth={1.5} />
           <div className="leading-none">
-            <span className="block font-display text-xl font-semibold tracking-wide text-white">
+            <span className="block font-display text-lg lg:text-xl font-semibold tracking-wide text-white">
               Savoria
             </span>
-            <span className="block text-[9px] tracking-[0.35em] text-muted uppercase">Restaurant</span>
+            <span className="block text-[8px] lg:text-[9px] tracking-[0.3em] lg:tracking-[0.35em] text-muted uppercase">
+              Restaurant
+            </span>
           </div>
-        </a>
+        </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-9">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="relative text-sm font-medium text-white/85 hover:text-gold transition-colors duration-300 group"
-            >
-              {link.label}
-              <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300 ease-premium group-hover:w-full" />
-            </a>
-          ))}
-        </nav>
+<nav className="hidden lg:flex items-center gap-9">
+  {NAV_LINKS.map((link) => (
+    <Link
+      key={link.label}
+      to={link.href}
+      className="relative text-sm font-medium text-white/85 hover:text-gold transition-colors duration-300 group"
+    >
+      {link.label}
+
+      <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300 ease-premium group-hover:w-full" />
+    </Link>
+  ))}
+</nav>
 
         <div className="hidden lg:flex items-center gap-6">
           <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 text-sm text-white/85 hover:text-gold transition-colors">
@@ -64,15 +77,14 @@ export default function Navbar() {
           </Button>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((o) => !o)}
-          className="lg:hidden text-white p-2 -mr-2"
+        {/* Mobile: phone icon on the right */}
+        <a
+          href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}
+          aria-label="Call restaurant"
+          className="lg:hidden text-gold p-2 -mr-2"
         >
-          {mobileOpen ? <X size={26} /> : <MenuIcon size={26} />}
-        </button>
+          <Phone size={20} />
+        </a>
       </div>
 
       {/* Mobile drawer */}
@@ -86,17 +98,25 @@ export default function Navbar() {
             className="lg:hidden overflow-hidden bg-bg/98 backdrop-blur-xl border-t border-line"
           >
             <nav className="flex flex-col gap-1 px-6 py-6">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="py-3 text-lg font-display text-white/90 border-b border-white/5 last:border-none"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <Button as="a" href="/#reservation" onClick={() => setMobileOpen(false)} className="mt-5 w-full">
+{NAV_LINKS.map((link) => (
+  <Link
+    key={link.label}
+    to={link.href}
+    onClick={() => setMobileOpen(false)}
+    className="py-3 text-lg font-display text-white/90 border-b border-white/5 last:border-none"
+  >
+    {link.label}
+  </Link>
+))}
+              
+<a
+  href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}
+  className="flex items-center gap-2 py-3 text-sm text-white/85"
+>
+                <Phone size={16} className="text-gold" />
+                {CONTACT.phone}
+              </a>
+              <Button as="a" href="/#reservation" onClick={() => setMobileOpen(false)} className="mt-3 w-full">
                 Reserve a Table
               </Button>
             </nav>

@@ -8,20 +8,36 @@ import Testimonials from '../components/sections/Testimonials';
 import Chef from '../components/sections/Chef';
 import Reservation from '../components/sections/Reservation';
 import Contact from '../components/sections/Contact';
+import SpecialDishesScroller from '../components/sections/Specialdishesscroller';
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Stats />
-      <Menu />
+      <div className="hidden lg:block">
+        <Stats />
+      </div>
+      <SpecialDishesScroller />
+      <div className="hidden lg:block">
+        <Menu />
+      </div>
       <About />
-      <FeaturedDishes />
-      <Gallery />
-      <Testimonials />
-      <Chef />
-      <Reservation />
-      <Contact />
+      <div className="hidden lg:block">
+        <FeaturedDishes />
+      </div>
+      <div className="hidden lg:block">
+        <Gallery />
+      </div>
+      <div className="hidden lg:block">
+        <Testimonials />
+      </div>
+      {/* <Chef /> */}
+      <div className="hidden lg:block">
+        <Reservation />
+      </div>
+      <div className="hidden lg:block">
+        <Contact />
+      </div>
     </>
   );
 }
