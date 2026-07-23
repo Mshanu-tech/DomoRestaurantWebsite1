@@ -157,7 +157,7 @@ export default function AboutPage() {
         </div>
       </header> */}
 
-      <div className="mx-auto w-full max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24 lg:px-10 lg:pt-16">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24 lg:px-10 lg:pt-32">
         {/* ---------------- Hero ---------------- */}
         <section className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
           {/* Text */}

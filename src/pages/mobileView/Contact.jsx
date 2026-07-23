@@ -52,7 +52,7 @@ function ContactRow({ item }) {
 
 export default function Contact() {
   return (
-    <div className="min-h-screen bg-bg pt-20 sm:pt-24 lg:pt-32 pb-24 px-4 sm:px-6 lg:px-10">
+    <div className="min-h-screen bg-bg pt-24 sm:pt-24 lg:pt-32 pb-24 px-4 sm:px-6 lg:px-10">
       <div className="mx-auto w-full max-w-2xl lg:max-w-4xl">
         {/* Header */}
         <div className="text-center mb-6 sm:mb-10 lg:mb-12">

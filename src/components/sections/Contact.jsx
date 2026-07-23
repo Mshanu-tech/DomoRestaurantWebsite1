@@ -35,7 +35,7 @@ export default function Contact() {
     />
   </div>
 
-  <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+  <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-[35px] sm:mb-0">
     {CARDS.map((c) => (
       <div
         key={c.label}
