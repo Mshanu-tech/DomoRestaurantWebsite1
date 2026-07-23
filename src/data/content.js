@@ -53,6 +53,7 @@ export const MENU_ITEMS = [
     rating: 5,
     reviews: 98,
     tag: 'Bestseller',
+    special: true,
     image: 'https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?q=80&w=800&auto=format&fit=crop',
   },
   {
@@ -61,6 +62,7 @@ export const MENU_ITEMS = [
     category: 'Pasta',
     price: 12.99,
     rating: 4,
+        special: true,
     reviews: 120,
     image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?q=80&w=800&auto=format&fit=crop',
   },
@@ -71,6 +73,7 @@ export const MENU_ITEMS = [
     price: 9.99,
     rating: 4,
     reviews: 88,
+        special: true,
     image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop',
   },
   {
@@ -89,6 +92,7 @@ export const MENU_ITEMS = [
     price: 15.5,
     rating: 5,
     reviews: 64,
+    special: true,
     image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?q=80&w=800&auto=format&fit=crop',
   },
   {
@@ -98,6 +102,7 @@ export const MENU_ITEMS = [
     price: 8.5,
     rating: 5,
     reviews: 41,
+        special: true,
     image: 'https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=800&auto=format&fit=crop',
   },
   {
@@ -107,6 +112,7 @@ export const MENU_ITEMS = [
     price: 12.5,
     rating: 4,
     reviews: 110,
+        special: true,
     image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=800&auto=format&fit=crop',
   },
   {
@@ -116,6 +122,7 @@ export const MENU_ITEMS = [
     price: 7.5,
     rating: 5,
     reviews: 53,
+    special: true,
     image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=800&auto=format&fit=crop',
   },
 ];

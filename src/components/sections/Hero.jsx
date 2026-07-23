@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
 import { ArrowRight, ShoppingBag, Leaf, Star, Truck, Calendar, Clock, X } from 'lucide-react';
 import Button from '../ui/Button';
 import GlassCard from '../ui/GlassCard';
@@ -14,16 +13,38 @@ const BADGES = [
 
 const GUEST_OPTIONS = [2, 4, 6, 8];
 
+// Framer-motion variants replace the GSAP timeline — same stagger effect,
+// no second animation library shipped just for a fade-in.
+const containerVariants = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.12 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
+};
+
 function EmberField() {
-  const embers = useRef(
-    Array.from({ length: 14 }).map((_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      delay: Math.random() * 8,
-      duration: 6 + Math.random() * 6,
-      size: 2 + Math.random() * 3,
-    }))
-  ).current;
+  // Generated once on mount, client-side only, so this never runs during SSR
+  // and can't cause a hydration mismatch.
+  const [embers, setEmbers] = useState(null);
+
+  useEffect(() => {
+    setEmbers(
+      Array.from({ length: 14 }).map((_, i) => ({
+        id: i,
+        left: Math.random() * 100,
+        delay: Math.random() * 8,
+        duration: 6 + Math.random() * 6,
+        size: 2 + Math.random() * 3,
+      }))
+    );
+  }, []);
+
+  if (!embers) return null;
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -96,7 +117,17 @@ export function ReservationForm({ guests, setGuests, idPrefix = 'hero' }) {
   );
 }
 
-/** Modal wrapper used by the mobile bottom nav "Book" tab. */
+/**
+ * Modal wrapper used by the mobile bottom nav "Book" tab.
+ *
+ * PERFORMANCE NOTE: wherever this is imported (e.g. your bottom nav
+ * component), import it lazily instead of statically, e.g.:
+ *
+ *   const ReservationModal = React.lazy(() => import('./Hero').then(m => ({ default: m.ReservationModal })));
+ *
+ * and wrap it in <Suspense fallback={null}>. It's only needed after a tap,
+ * so it shouldn't be in the initial hero bundle at all.
+ */
 export function ReservationModal({ open, onClose }) {
   const [guests, setGuests] = useState(4);
 
@@ -146,35 +177,27 @@ export function ReservationModal({ open, onClose }) {
 }
 
 export default function Hero() {
-  const headingRef = useRef(null);
   const [guests, setGuests] = useState(4);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      if (prefersReduced) {
-        tl.set('[data-hero-anim]', { opacity: 1, y: 0 });
-      } else {
-        tl.fromTo(
-          '[data-hero-anim]',
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 1, stagger: 0.12 }
-        );
-      }
-    }, headingRef);
-    return () => ctx.revert();
-  }, []);
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return (
-    <section id="home" ref={headingRef} className="relative min-h-screen w-full overflow-hidden bg-bg pt-28 lg:pt-0">
+    <section
+      id="home"
+      className="relative w-full overflow-hidden bg-bg pt-24 pb-10 lg:min-h-screen lg:pt-0 lg:pb-0"
+    >
       {/* Background image + overlay */}
       <div className="absolute inset-0">
         <img
           src="/1.jpg"
           alt=""
+          width={1920}
+          height={1080}
           className="h-full w-full object-cover"
-          fetchpriority="high"
+          fetchPriority="high"
+          decoding="async"
+          sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/85 to-bg/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/60" />
@@ -182,58 +205,51 @@ export default function Hero() {
 
       <EmberField />
 
-      {/*
-        Mobile (<lg): simple stacked flex column, full width, natural padding.
-        Desktop (lg+): EXACT original layout — grid + inline flex space-around.
-      */}
-      <div
-        className="relative z-10 mx-auto flex flex-col gap-12 max-w-[78rem] px-6 py-16 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-8 lg:px-10 lg:py-0 lg:min-h-screen"
-        style={{
-          display: undefined,
-        }}
+      <motion.div
+        variants={containerVariants}
+        initial={prefersReduced ? 'show' : 'hidden'}
+        animate="show"
+        className="relative z-10 mx-auto flex flex-col gap-8 max-w-[78rem] px-6 py-0 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-8 lg:px-10 lg:py-0 lg:min-h-screen"
       >
-        <div className="hidden lg:contents">
-          {/* spacer to preserve original inline style intent via a wrapping div below */}
-        </div>
-
         {/* Left: copy */}
         <div className="max-w-xl w-full lg:ml-[-55px]">
-          <p data-hero-anim className="font-display italic text-gold text-lg mb-4">
+          <motion.p variants={itemVariants} className="font-display italic text-gold text-lg mb-4">
             Welcome to Savoria
-          </p>
-          <h1 data-hero-anim className="font-display text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.05] mb-6">
+          </motion.p>
+          <motion.h1 variants={itemVariants} className="font-display text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.05] mb-6">
             Taste the <span className="text-gradient-gold animate-shimmer bg-[length:200%_auto]">Excellence</span>
-          </h1>
-          <p data-hero-anim className="text-muted text-base lg:text-lg leading-relaxed mb-8 max-w-md">
+          </motion.h1>
+          <motion.p variants={itemVariants} className="text-muted text-base lg:text-lg leading-relaxed mb-8 max-w-md">
             Where every dish tells a story of passion, crafted with the finest ingredients and a decade of culinary devotion.
-          </p>
-<div
-  data-hero-anim
-  className="flex w-full items-stretch gap-2 sm:gap-3 mb-7 lg:mb-10 lg:w-auto"
->
-  <Button
-    as="a"
-    href="#reservation"
-    icon={ArrowRight}
-    className="flex-1 lg:flex-none justify-center text-[12px] px-2.5 py-2 sm:text-sm lg:text-base sm:px-4 sm:py-2.5 lg:px-6 lg:py-3 whitespace-nowrap"
-  >
-    Reserve a Table
-  </Button>
+          </motion.p>
 
-  <Button
-    as={Link}
-    to="/menu"
-    variant="outline"
-    icon={ShoppingBag}
-    iconPosition="left"
-    className="flex-1 lg:flex-none justify-center text-[12px] px-2.5 py-2 sm:text-sm lg:text-base sm:px-4 sm:py-2.5 lg:px-6 lg:py-3 whitespace-nowrap"
-  >
-    Order Online
-  </Button>
-</div>
+          <motion.div
+            variants={itemVariants}
+            className="flex w-full items-stretch gap-2 sm:gap-3 mb-7 lg:mb-10 lg:w-auto"
+          >
+            <Button
+              as="a"
+              href="#reservation"
+              icon={ArrowRight}
+              className="min-w-0 flex-1 lg:flex-none justify-center gap-1 sm:gap-2 text-[11px] sm:text-sm lg:text-base px-2 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-3 whitespace-nowrap [&_svg]:h-3.5 [&_svg]:w-3.5 sm:[&_svg]:h-4 sm:[&_svg]:w-4 lg:[&_svg]:h-5 lg:[&_svg]:w-5"
+            >
+              Reserve a Table
+            </Button>
 
-          <div
-            data-hero-anim
+            <Button
+              as={Link}
+              to="/menu"
+              variant="outline"
+              icon={ShoppingBag}
+              iconPosition="left"
+              className="min-w-0 flex-1 lg:flex-none justify-center gap-1 sm:gap-2 text-[11px] sm:text-sm lg:text-base px-2 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-3 whitespace-nowrap [&_svg]:h-3.5 [&_svg]:w-3.5 sm:[&_svg]:h-4 sm:[&_svg]:w-4 lg:[&_svg]:h-5 lg:[&_svg]:w-5"
+            >
+              Order Online
+            </Button>
+          </motion.div>
+
+          <motion.div
+            variants={itemVariants}
             className="flex flex-nowrap items-center justify-between gap-2 sm:gap-3 w-full lg:w-[40rem] rounded-2xl border border-line bg-white/[0.02] p-3 sm:p-4"
           >
             {BADGES.map((b) => {
@@ -257,17 +273,14 @@ export default function Hero() {
                 </div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
 
         {/* Right: reservation glass card — desktop only. Mobile uses the modal from bottom nav. */}
         <motion.div
-          data-hero-anim
+          variants={itemVariants}
           id="reservation"
           className="hidden lg:block w-full max-w-sm lg:justify-self-end"
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
           <GlassCard className="p-7">
             <h3 className="font-display text-xl font-semibold mb-1">Reserve Your Table</h3>
@@ -275,7 +288,7 @@ export default function Hero() {
             <ReservationForm guests={guests} setGuests={setGuests} idPrefix="hero" />
           </GlassCard>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

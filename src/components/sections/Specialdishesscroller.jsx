@@ -143,7 +143,7 @@ export default function SpecialDishesScroller() {
   }, []);
 
   return (
-    <div className="w-full bg-[#141110] flex items-start justify-center py-12 px-4 sm:px-6 sm:py-16 lg:px-12 lg:py-20">
+    <div className="w-full bg-[#141110] flex items-start justify-center py-12 px-4 sm:px-6 lg:px-12 lg:py-20">
       <div className="mx-auto w-full max-w-7xl">
         {/* Section header */}
         <div className="flex items-center justify-between mb-4 md:mb-6 px-1">

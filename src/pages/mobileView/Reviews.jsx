@@ -168,17 +168,8 @@ export default function Reviews() {
       : REVIEWS.filter((r) => r.rating === Number(filter[0]));
 
   return (
-    <div className="min-h-screen bg-bg pt-4 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-10">
-      <div className="mx-auto max-w-xl lg:max-w-4xl">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-5 sm:mb-8 lg:hidden">
-          <Link to="/" className="flex h-9 w-9 items-center justify-center rounded-full border border-line/70 text-white/80 hover:text-gold hover:border-gold/50 transition-colors">
-            <ArrowLeft size={20} />
-          </Link>
-          <h1 className="font-display text-lg font-semibold tracking-wide">
-            Reviews
-          </h1>
-        </div>
+<div className="min-h-screen bg-bg pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-xl lg:max-w-4xl">
 
         <div className="mb-8 text-left sm:text-center">
           <h2 className="font-display text-2xl sm:text-4xl font-semibold mb-2">

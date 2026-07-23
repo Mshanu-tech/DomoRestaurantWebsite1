@@ -25,12 +25,6 @@ export default function Home() {
       <div className="hidden lg:block">
         <FeaturedDishes />
       </div>
-      <div className="hidden lg:block">
-        <Gallery />
-      </div>
-      <div className="hidden lg:block">
-        <Testimonials />
-      </div>
       {/* <Chef /> */}
       <div className="hidden lg:block">
         <Reservation />

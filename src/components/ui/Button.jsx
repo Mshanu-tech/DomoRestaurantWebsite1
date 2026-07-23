@@ -22,7 +22,13 @@ const Button = forwardRef(function Button(
   { children, variant = 'primary', size = 'md', icon: Icon, iconPosition = 'right', className = '', as = 'button', ...props },
   ref
 ) {
-  const Comp = useMemo(() => (typeof as === 'string' ? motion[as] || motion.button : motion(as)), [as]);
+  const Comp = useMemo(() => {
+    if (typeof as === 'string') {
+      return motion.create(motion[as] || motion.button);
+    }
+
+    return motion.create(as);
+  }, [as]);
   return (
     <Comp
       ref={ref}

@@ -10,6 +10,7 @@ import AboutPage from './pages/mobileView/Aboutpage';
 import Gallery from './components/sections/Gallery';
 import Contact from './components/sections/Contact';
 import Reviews from './pages/mobileView/Reviews';
+import DishDetail from './pages/Dishdetail';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<FullMenu />} />
+          <Route path="/menu/:id" element={<DishDetail />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<Contact />} />
